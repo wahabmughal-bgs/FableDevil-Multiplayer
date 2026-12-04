@@ -1,0 +1,15 @@
+{
+  "name": "fabledevil",
+  "version": "3.0.0",
+  "description": "FableDevil — a browser rage-platformer with 30 levels, now with online multiplayer rooms (Node + WebSocket).",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node test/server.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/Leonxlnx/level-devil.git" },
+  "license": "MIT",
+  "dependencies": { "ws": "^8.18.0" }
+}
