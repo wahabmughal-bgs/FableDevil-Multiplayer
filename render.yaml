@@ -1,0 +1,15 @@
+# Render Blueprint: one Node web service for HTTP + WebSocket.
+services:
+  - type: web
+    name: fabledevil
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    numInstances: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_IP_SOURCE
+        value: xff-first
