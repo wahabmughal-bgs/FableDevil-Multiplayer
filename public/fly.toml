@@ -1,0 +1,26 @@
+# Fly.io alternative:  fly launch --no-deploy --copy-config   then   fly deploy
+app = "fabledevil-CHANGE-ME"
+primary_region = "fra"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "8080"
+  CLIENT_IP_SOURCE = "fly-client-ip"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"     # rooms live in memory: never stop the machine
+  auto_start_machines = false
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthz"
+    interval = "15s"
+    timeout = "3s"
+    grace_period = "10s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

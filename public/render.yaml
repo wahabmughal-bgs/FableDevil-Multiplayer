@@ -1,0 +1,16 @@
+# Render Blueprint: one always-on Node web service (static files + WebSocket server on the same port).
+# TLS is terminated by Render, so players use https:// and the game connects over wss:// automatically.
+services:
+  - type: web
+    name: fabledevil
+    runtime: node
+    plan: free               # $0; sleeps after idle time and can restart (active rooms may be lost)
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    numInstances: 1          # rooms live in memory: keep exactly ONE instance
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_IP_SOURCE
+        value: xff-first

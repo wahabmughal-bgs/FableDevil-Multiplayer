@@ -1,0 +1,14 @@
+FABLEDEVIL MULTIPLAYER — QUICK START
+
+A) Apne computer par khelna / test karna
+1. Node.js 18 ya us se naya version install karein: https://nodejs.org/
+2. ZIP extract karein.
+3. START_GAME.bat par double-click karein. Pehli dafa internet se chhoti dependency install hogi.
+4. Browser mein http://localhost:3000 kholen.
+5. PLAY ONLINE > Create Room dabayen. Invite link copy karke isi computer ke doosre browser/tab mein kholen.
+6. Doosre player ka naam daal kar join karein. Host Start dabaye. Akele bhi test ke liye Start ho sakta hai.
+
+B) Doston ko doosre network se join karwana
+localhost invite link sirf isi computer par kaam karta hai. Doston ko internet par jorne ke liye is Node/WebSocket project ko public server par deploy karna hoga. ZIP mein README.md mein Render aur Fly.io ke deployment steps hain. Deploy ke baad apne public HTTPS URL se room banayein aur invite link doston ko bhejein. Room PIN invite link mein shamil nahin hota; PIN host alag se share karta hai.
+
+Room limit: 6 players. Server ki running process zaroori hai; server restart hone par active rooms khatam ho jate hain.
